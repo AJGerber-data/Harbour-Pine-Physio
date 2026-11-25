@@ -27,14 +27,30 @@ Static files are written to `dist/`.
 
 ## Cloudflare Pages deploy
 
-1. Push this project to a Git repository (GitHub/GitLab).
+1. Push this project to a Git repository (GitHub/GitLab) — see commands below.
 2. In the Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → connect the repo.
-3. Build settings:
+3. Build settings (confirm these exactly):
    - **Framework preset:** Astro (or None)
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
    - **Node version:** 22 (set `NODE_VERSION=22` in environment variables if needed)
 4. Deploy. Cloudflare will serve the static `dist` output.
+
+### Add your GitHub remote and push
+
+From the project root (`harbour-pine-physio`):
+
+```bash
+# Create an empty repo on GitHub first, then:
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin cursor/harbour-pine-physio-57c8
+
+# Optional: also publish as main
+# git checkout -b main
+# git push -u origin main
+```
+
+Replace `YOUR_USERNAME` and `YOUR_REPO` with your GitHub account and repository name.
 
 ### Direct upload (no Git)
 

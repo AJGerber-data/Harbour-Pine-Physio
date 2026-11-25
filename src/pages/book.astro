@@ -12,19 +12,21 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 >
   <section class="border-b border-teal/10 bg-teal-deep text-cream">
     <div class="container-page py-16 sm:py-20">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Book now</p>
+      <p class="eyebrow-dark">Book now</p>
       <h1 class="mt-3 max-w-2xl font-serif text-4xl sm:text-5xl">
-        Request a time — for demonstration only.
+        Request a time
       </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
-        This form does not send or store your details. On submit you will see a concept-site notice.
-      </p>
     </div>
   </section>
 
   <section class="container-page py-14 sm:py-20">
     <div class="mx-auto max-w-xl">
-      <form id="booking-form" class="space-y-6" novalidate>
+      <h2 class="font-serif text-2xl text-teal">Booking request</h2>
+      <p class="mt-2 text-sm text-muted">
+        Demo form only — nothing is sent or stored. On submit you’ll see a concept-site notice.
+      </p>
+
+      <form id="booking-form" class="mt-8 space-y-6" novalidate>
         <div>
           <label for="name" class="block text-sm font-semibold text-charcoal">Full name</label>
           <input
@@ -74,13 +76,13 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 
       <div
         id="booking-success"
-        class="mt-8 hidden rounded-md border border-sand bg-cream-warm px-5 py-5 animate-soft-rise"
+        class="mt-8 hidden rounded-md border border-sand-ink/40 bg-cream-warm px-5 py-5"
         role="status"
         aria-live="polite"
         hidden
       >
         <p class="font-serif text-xl text-teal">This is a concept site – no booking was made.</p>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
+        <p class="mt-2 text-sm leading-relaxed text-charcoal">
           Nothing was sent or stored. Feel free to try the form again or explore the rest of the site.
         </p>
       </div>
@@ -102,7 +104,6 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
     if (success) {
       success.hidden = false;
       success.classList.remove('hidden');
-      success.focus?.();
       success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });

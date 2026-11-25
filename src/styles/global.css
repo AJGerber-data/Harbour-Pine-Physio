@@ -12,6 +12,10 @@
   --color-teal-soft: #1a6b67;
   --color-sand: #c9a978;
   --color-sand-light: #e8d9c0;
+  /* AA-safe sand for small text on cream (~7:1 on #f6f3ee) */
+  --color-sand-ink: #6a4f28;
+  /* AA-safe sand for small text on teal-deep (~7:1 on #083836) */
+  --color-sand-bright: #e4c48a;
   --color-cream: #f6f3ee;
   --color-cream-warm: #efe9df;
   --color-charcoal: #2a2825;
@@ -45,6 +49,14 @@
 @layer utilities {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow-light {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-sand-ink;
+  }
+
+  .eyebrow-dark {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-sand-bright;
   }
 }
 

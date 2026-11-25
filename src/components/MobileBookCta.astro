@@ -1,11 +1,20 @@
 ---
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const onBookPage = pathname === '/book';
+const onHome = pathname === '/';
 ---
 
 {
   !onBookPage && (
-    <div class="fixed inset-x-0 bottom-0 z-40 p-3 md:hidden">
+    <div
+      id="mobile-book-cta"
+      class:list={[
+        'fixed inset-x-0 bottom-0 z-40 p-3 transition-[opacity,transform] duration-300 md:hidden',
+        onHome && 'invisible pointer-events-none translate-y-3 opacity-0',
+      ]}
+      hidden={onHome}
+      aria-hidden={onHome ? 'true' : undefined}
+    >
       <a
         href="/book"
         class="flex w-full items-center justify-center rounded-md bg-teal px-4 py-3.5 text-base font-semibold text-cream shadow-[0_-4px_24px_rgba(13,79,76,0.25)] transition-colors hover:bg-teal-soft"
@@ -13,5 +22,54 @@ const onBookPage = pathname === '/book';
         Book now
       </a>
     </div>
+  )
+}
+
+{
+  onHome && (
+    <script>
+      const cta = document.getElementById('mobile-book-cta');
+      const sentinel = document.getElementById('hero-ctas');
+
+      if (cta && sentinel) {
+        const mq = window.matchMedia('(max-width: 767px)');
+
+        const show = () => {
+          if (!mq.matches) return;
+          cta.hidden = false;
+          cta.setAttribute('aria-hidden', 'false');
+          cta.classList.remove('invisible', 'pointer-events-none', 'translate-y-3', 'opacity-0');
+        };
+
+        const hide = () => {
+          cta.hidden = true;
+          cta.setAttribute('aria-hidden', 'true');
+          cta.classList.add('invisible', 'pointer-events-none', 'translate-y-3', 'opacity-0');
+        };
+
+        const sync = (isHeroCtasVisible: boolean) => {
+          if (!mq.matches) {
+            hide();
+            return;
+          }
+          if (isHeroCtasVisible) hide();
+          else show();
+        };
+
+        const io = new IntersectionObserver(
+          ([entry]) => sync(entry.isIntersecting),
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+
+        const rect = sentinel.getBoundingClientRect();
+        sync(rect.bottom > 0 && rect.top < window.innerHeight);
+
+        mq.addEventListener('change', () => {
+          const r = sentinel.getBoundingClientRect();
+          sync(r.bottom > 0 && r.top < window.innerHeight);
+        });
+      }
+    </script>
   )
 }

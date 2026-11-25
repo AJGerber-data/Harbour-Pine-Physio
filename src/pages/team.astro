@@ -6,17 +6,17 @@ import { team } from '../data/team';
 
 <BaseLayout
   title="Team"
-  description="Meet the fictional practitioners at Harbour & Pine Physio — illustrated portraits, not real people."
+  description="Meet the fictional practitioners at Harbour & Pine Physio — monogram portraits, not real people."
   path="/team"
 >
   <section class="border-b border-teal/10 bg-cream-warm">
     <div class="container-page py-16 sm:py-20">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Team</p>
+      <p class="eyebrow-light">Team</p>
       <h1 class="mt-3 max-w-2xl font-serif text-4xl text-teal sm:text-5xl">
-        Practitioners behind the concept.
+        Meet the team
       </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-        Names, biographies and avatars are fictional. Portraits are abstract illustrations — no real-person photos.
+      <p class="mt-3 max-w-xl text-sm text-muted">
+        Fictional practitioners for this concept site — monogram portraits only.
       </p>
     </div>
   </section>
@@ -26,11 +26,11 @@ import { team } from '../data/team';
       {
         team.map((person) => (
           <li>
-            <div class="aspect-square w-full max-w-[280px] overflow-hidden rounded-sm">
-              <TeamAvatar variant={person.variant} name={person.name} />
+            <div class="aspect-square w-full max-w-[200px] overflow-hidden rounded-full">
+              <TeamAvatar variant={person.variant} name={person.name} initials={person.initials} />
             </div>
             <h2 class="mt-6 text-2xl text-teal">{person.name}</h2>
-            <p class="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-sand">{person.role}</p>
+            <p class="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-sand-ink">{person.role}</p>
             <p class="mt-4 text-base leading-relaxed text-muted">{person.bio}</p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label={`${person.name} focus areas`}>
               {person.focus.map((item) => (

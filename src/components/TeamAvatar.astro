@@ -2,14 +2,15 @@
 interface Props {
   variant: 'willow' | 'rowan' | 'mira';
   name: string;
+  initials: string;
 }
 
-const { variant, name } = Astro.props;
+const { variant, name, initials } = Astro.props;
 
 const palettes = {
-  willow: { bg: '#1a6b67', accent: '#e8d9c0', ink: '#083836' },
-  rowan: { bg: '#0d4f4c', accent: '#c9a978', ink: '#f6f3ee' },
-  mira: { bg: '#083836', accent: '#d4b896', ink: '#e8d9c0' },
+  willow: { bg: '#0d4f4c', ring: '#e4c48a', ink: '#e4c48a' },
+  rowan: { bg: '#083836', ring: '#c9a978', ink: '#e8d9c0' },
+  mira: { bg: '#1a6b67', ring: '#e4c48a', ink: '#f6f3ee' },
 } as const;
 
 const p = palettes[variant];
@@ -18,36 +19,31 @@ const p = palettes[variant];
 <svg
   viewBox="0 0 160 160"
   role="img"
-  aria-label={`Illustrated portrait of ${name}`}
+  aria-label={`Abstract monogram portrait of ${name}`}
   class="h-full w-full"
 >
   <rect width="160" height="160" fill={p.bg}></rect>
-  <circle cx="80" cy="62" r="28" fill={p.accent} opacity="0.92"></circle>
-  <ellipse cx="80" cy="128" rx="48" ry="36" fill={p.ink} opacity="0.35"></ellipse>
+  <!-- Minimal silhouette suggestion: soft arc, no face -->
+  <circle cx="80" cy="80" r="52" fill="none" stroke={p.ring} stroke-width="1.25" opacity="0.55"></circle>
+  <circle cx="80" cy="80" r="40" fill="none" stroke={p.ring} stroke-width="0.75" opacity="0.35"></circle>
   <path
-    d="M42 58c8-22 28-34 38-34s30 12 38 34c-10 4-24 6-38 6s-28-2-38-6Z"
-    fill={p.ink}
-    opacity="0.55"
+    d="M48 118c10-18 22-28 32-28s22 10 32 28"
+    fill="none"
+    stroke={p.ring}
+    stroke-width="1.1"
+    stroke-linecap="round"
+    opacity="0.4"
   ></path>
-  <circle cx="68" cy="60" r="3" fill={p.ink}></circle>
-  <circle cx="92" cy="60" r="3" fill={p.ink}></circle>
-  <path d="M72 72c4 4 12 4 16 0" stroke={p.ink} stroke-width="2" stroke-linecap="round" fill="none"></path>
-  {
-    variant === 'willow' && (
-      <path d="M30 20c12 8 18 22 16 36" stroke={p.accent} stroke-width="1.5" fill="none" opacity="0.5"></path>
-    )
-  }
-  {
-    variant === 'rowan' && (
-      <path d="M118 28c-8 10-10 24-6 38" stroke={p.accent} stroke-width="1.5" fill="none" opacity="0.55"></path>
-    )
-  }
-  {
-    variant === 'mira' && (
-      <>
-        <circle cx="28" cy="118" r="10" fill={p.accent} opacity="0.35"></circle>
-        <circle cx="136" cy="36" r="7" fill={p.accent} opacity="0.4"></circle>
-      </>
-    )
-  }
+  <text
+    x="80"
+    y="88"
+    text-anchor="middle"
+    fill={p.ink}
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="36"
+    font-weight="500"
+    letter-spacing="0.04em"
+  >
+    {initials}
+  </text>
 </svg>
