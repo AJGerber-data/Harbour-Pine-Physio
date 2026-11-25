@@ -1,0 +1,17 @@
+---
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const onBookPage = pathname === '/book';
+---
+
+{
+  !onBookPage && (
+    <div class="fixed inset-x-0 bottom-0 z-40 p-3 md:hidden">
+      <a
+        href="/book"
+        class="flex w-full items-center justify-center rounded-md bg-teal px-4 py-3.5 text-base font-semibold text-cream shadow-[0_-4px_24px_rgba(13,79,76,0.25)] transition-colors hover:bg-teal-soft"
+      >
+        Book now
+      </a>
+    </div>
+  )
+}

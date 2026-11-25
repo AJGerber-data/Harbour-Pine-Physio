@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroAtmosphere from '../components/HeroAtmosphere.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { services } from '../data/services';
+
+const featured = services.slice(0, 3);
+---
+
+<BaseLayout
+  title="Harbour & Pine Physio | Brisbane Physiotherapy"
+  description="Calm, premium physiotherapy in Brisbane. Concept clinic offering physio, sports rehab, Clinical Pilates and NDIS support — portfolio piece only."
+  path="/"
+>
+  <section class="relative min-h-[min(92vh,860px)] overflow-hidden text-cream">
+    <HeroAtmosphere />
+    <div class="container-page relative flex min-h-[min(92vh,860px)] flex-col justify-end pb-16 pt-28 sm:pb-20 sm:pt-32">
+      <p class="animate-fade-up font-serif text-4xl leading-none tracking-tight text-sand sm:text-5xl md:text-6xl lg:text-7xl">
+        Harbour &amp; Pine
+      </p>
+      <p class="animate-fade-up mt-2 text-sm font-medium uppercase tracking-[0.22em] text-sand-light/80">
+        Physio · Brisbane
+      </p>
+      <h1 class="animate-fade-up-delay mt-8 max-w-xl font-serif text-2xl leading-snug text-cream sm:text-3xl md:text-4xl">
+        Move with ease beside the river.
+      </h1>
+      <p class="animate-fade-up-delay-2 mt-4 max-w-md text-base leading-relaxed text-cream/80 sm:text-lg">
+        Thoughtful physiotherapy for everyday life, sport, and recovery — unhurried care in New Farm.
+      </p>
+      <div class="animate-fade-up-delay-2 mt-8 flex flex-wrap gap-3">
+        <a
+          href="/book"
+          class="inline-flex items-center rounded-md bg-sand px-5 py-3 text-sm font-semibold text-teal-deep transition-colors hover:bg-sand-light"
+        >
+          Book now
+        </a>
+        <a
+          href="/services"
+          class="inline-flex items-center rounded-md border border-cream/35 px-5 py-3 text-sm font-semibold text-cream transition-colors hover:border-cream/70 hover:bg-cream/5"
+        >
+          View services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-20 sm:py-24" aria-labelledby="services-heading">
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sand">What we offer</p>
+    <h2 id="services-heading" class="mt-3 max-w-lg text-3xl text-teal sm:text-4xl">
+      Care shaped around how you live and move.
+    </h2>
+    <div class="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
+      {
+        featured.map((service) => (
+          <ServiceCard title={service.title} description={service.short} href={`/services#${service.slug}`} />
+        ))
+      }
+    </div>
+    <p class="mt-10">
+      <a href="/services" class="text-sm font-semibold text-teal hover:text-teal-soft">
+        All services, including NDIS physiotherapy →
+      </a>
+    </p>
+  </section>
+
+  <section class="bg-cream-warm" aria-labelledby="why-heading">
+    <div class="container-page grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:items-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Why us</p>
+        <h2 id="why-heading" class="mt-3 text-3xl text-teal sm:text-4xl">
+          Local, unhurried, and quietly thorough.
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg">
+          Harbour &amp; Pine is designed as a calm clinic — generous appointment times, clear explanations, and
+          treatment plans that respect Brisbane’s outdoor, river-city rhythm.
+        </p>
+      </div>
+      <ul class="space-y-6">
+        <li class="border-l-2 border-sand pl-5">
+          <p class="font-serif text-xl text-teal">Assess once, plan carefully</p>
+          <p class="mt-2 text-muted">We take the time to understand your story before jumping to techniques.</p>
+        </li>
+        <li class="border-l-2 border-sand pl-5">
+          <p class="font-serif text-xl text-teal">Evidence with warmth</p>
+          <p class="mt-2 text-muted">Contemporary practice delivered with a human, local feel — not a conveyor belt.</p>
+        </li>
+        <li class="border-l-2 border-sand pl-5">
+          <p class="font-serif text-xl text-teal">Connected care</p>
+          <p class="mt-2 text-muted">From Clinical Pilates to NDIS supports, your goals stay at the centre.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-page py-20 sm:py-24" aria-labelledby="testimonials-heading">
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Sample testimonials</p>
+    <h2 id="testimonials-heading" class="mt-3 text-3xl text-teal sm:text-4xl">
+      Words from fictional clients.
+    </h2>
+    <p class="mt-3 max-w-xl text-sm text-muted">
+      These quotes are sample content for this concept site and do not represent real patients.
+    </p>
+    <div class="mt-12 grid gap-10 md:grid-cols-2">
+      <blockquote class="border-t border-teal/15 pt-6">
+        <p class="font-serif text-xl leading-relaxed text-charcoal sm:text-2xl">
+          “I finally understood my shoulder pain — and left with a plan that fitted around school drop-offs.”
+        </p>
+        <footer class="mt-5 text-sm font-medium text-muted">— Sample client, Paddington</footer>
+      </blockquote>
+      <blockquote class="border-t border-teal/15 pt-6">
+        <p class="font-serif text-xl leading-relaxed text-charcoal sm:text-2xl">
+          “The Clinical Pilates sessions felt precise, not performative. Quiet strength I could feel the next day.”
+        </p>
+        <footer class="mt-5 text-sm font-medium text-muted">— Sample client, Teneriffe</footer>
+      </blockquote>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+---
+
+<BaseLayout
+  title="Book now"
+  description="Demo booking form for Harbour & Pine Physio. No appointments are created — this is a concept site only."
+  path="/book"
+>
+  <section class="border-b border-teal/10 bg-teal-deep text-cream">
+    <div class="container-page py-16 sm:py-20">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Book now</p>
+      <h1 class="mt-3 max-w-2xl font-serif text-4xl sm:text-5xl">
+        Request a time — for demonstration only.
+      </h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
+        This form does not send or store your details. On submit you will see a concept-site notice.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page py-14 sm:py-20">
+    <div class="mx-auto max-w-xl">
+      <form id="booking-form" class="space-y-6" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-semibold text-charcoal">Full name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+            class="mt-2 w-full rounded-md border border-teal/20 bg-cream px-4 py-3 text-base text-charcoal placeholder:text-muted/60 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30"
+            placeholder="Alex Taylor"
+          />
+        </div>
+
+        <div>
+          <label for="service" class="block text-sm font-semibold text-charcoal">Service</label>
+          <select
+            id="service"
+            name="service"
+            required
+            class="mt-2 w-full rounded-md border border-teal/20 bg-cream px-4 py-3 text-base text-charcoal focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30"
+          >
+            <option value="">Select a service</option>
+            {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+          </select>
+        </div>
+
+        <div>
+          <label for="day" class="block text-sm font-semibold text-charcoal">Preferred day</label>
+          <select
+            id="day"
+            name="day"
+            required
+            class="mt-2 w-full rounded-md border border-teal/20 bg-cream px-4 py-3 text-base text-charcoal focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30"
+          >
+            <option value="">Select a day</option>
+            {days.map((d) => <option value={d}>{d}</option>)}
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-md bg-teal px-5 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-teal-soft sm:w-auto"
+        >
+          Submit request
+        </button>
+      </form>
+
+      <div
+        id="booking-success"
+        class="mt-8 hidden rounded-md border border-sand bg-cream-warm px-5 py-5 animate-soft-rise"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <p class="font-serif text-xl text-teal">This is a concept site – no booking was made.</p>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Nothing was sent or stored. Feel free to try the form again or explore the rest of the site.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+  const success = document.getElementById('booking-success');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    if (success) {
+      success.hidden = false;
+      success.classList.remove('hidden');
+      success.focus?.();
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+</script>

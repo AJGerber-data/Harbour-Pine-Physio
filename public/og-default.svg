@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#083836"/>
+  <circle cx="920" cy="200" r="220" fill="#0d4f4c"/>
+  <circle cx="980" cy="420" r="160" fill="#1a6b67" opacity="0.5"/>
+  <path d="M0 420c120-40 240-40 360 0s240 40 360 0 240-40 360 0 120 20 120 20v190H0Z" fill="#0d4f4c" opacity="0.6"/>
+  <text x="80" y="250" fill="#c9a978" font-family="Georgia, serif" font-size="72">Harbour &amp; Pine</text>
+  <text x="80" y="310" fill="#e8d9c0" font-family="Georgia, serif" font-size="40">Physio · Brisbane</text>
+  <text x="80" y="380" fill="#f6f3ee" font-family="sans-serif" font-size="24" opacity="0.85">Concept clinic — not a real business</text>
+</svg>
